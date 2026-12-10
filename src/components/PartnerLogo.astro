@@ -1,2 +1,27 @@
 ---
+import { publicAsset } from "../lib/assets";
+import type { Partner } from "../config";
+
+const { name, href, logo, placeholder = false } = Astro.props as Partner;
+const src = publicAsset(logo);
+const Tag = href ? "a" : "div";
 ---
+
+<Tag
+  href={href}
+  rel={href ? "sponsored noopener" : undefined}
+  class:list={[
+    "flex h-24 min-w-52 shrink-0 snap-start items-center justify-center rounded-xl bg-white px-8 transition duration-300",
+    placeholder ? "border border-dashed border-plum-800/30 text-plum-800/50" : "text-plum-900 hover:bg-white hover:shadow-md",
+    href && "hover:-translate-y-0.5",
+  ]}
+  title={placeholder ? "Placeholder: replace with a real partner logo" : undefined}
+>
+  {
+    src ? (
+      <img src={src} alt={name} height="64" loading="lazy" class="h-16 w-auto max-w-[11rem] object-contain" />
+    ) : (
+      <span class="font-display text-lg uppercase tracking-[0.18em]">{name}</span>
+    )
+  }
+</Tag>

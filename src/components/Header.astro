@@ -14,7 +14,7 @@ const isActive = (href: string) => (href === "/" ? current === "/" : current.sta
   <div class="mx-auto flex max-w-7xl items-center justify-between gap-6 px-6 py-3">
     <a href="/" aria-label="Strands & Glow home"><Logo /></a>
 
-    <nav class="hidden items-center gap-7 lg:flex" aria-label="Main">
+    <nav class="hidden items-center gap-7 xl:flex" aria-label="Main">
       {
         nav.map((l) => (
           <a
@@ -29,7 +29,7 @@ const isActive = (href: string) => (href === "/" ? current === "/" : current.sta
     </nav>
 
     <div class="flex items-center gap-3">
-      <a href="/contact" class="hidden rounded-full bg-gold-400 px-5 py-2 text-sm font-medium text-plum-950 transition duration-300 hover:-translate-y-0.5 hover:bg-gold-500 hover:shadow-md sm:inline-block">Contact</a>
+      <!-- <a href="/contact" class="hidden rounded-full bg-gold-400 px-5 py-2 text-sm font-medium text-plum-950 transition duration-300 hover:-translate-y-0.5 hover:bg-gold-500 hover:shadow-md sm:inline-block">Contact</a> -->
       <button
         id="menu-toggle"
         class="grid h-11 w-11 place-items-center rounded-full border border-plum-900/20 text-plum-900 lg:hidden"

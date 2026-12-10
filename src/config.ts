@@ -48,11 +48,11 @@ export interface Partner {
     placeholder?: boolean;
 }
 
-export const partners: Partner[] = Array.from({ length: 5  }, (_, i) => ({
-    name: `Partner ${i + 1}`,
-    href: `https://example.com/partner${i + 1}`,
-    logo: `/images/partner${i + 1}.png`,
-    placeholder: true,
-}));
+export const partners: Partner[] = [
+  { name: "Amazon", logo: "/images/amazon.jpg", href: "https://amazon.co.uk" },
+  { name: "Cantu", logo: "/images/cantu.png", href: "https://example.com/brand-two" },
+  { name: "Dove", logo: "/images/dove.png" },
+   { name: "GHD", logo: "/images/ghd.jpg" },
+];
 
 export const socials: { label: string; href: string } [] = [];

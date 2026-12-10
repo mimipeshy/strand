@@ -5,7 +5,7 @@ const year = new Date().getFullYear();
 ---
 
 <footer class="bg-plum-950 text-cream/80">
-  <div class="mx-auto grid max-w-7xl gap-10 px-6 py-14 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr_1.2fr]">
+  <div class="mx-auto grid max-w-7xl gap-10 px-6 py-14 sm:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr_1.2fr]">
     <div>
       <a href="/" aria-label="Strands & Glow home"><Logo variant="light" /></a>
       <p class="mt-4 max-w-xs text-sm leading-relaxed">Inclusive hair-care education and product guides for every texture and every need.</p>
@@ -38,9 +38,8 @@ const year = new Date().getFullYear();
           </>
         )
       }
+      <p class:list={["font-display text-2xl italic leading-snug text-gold-400", socials.length > 0 && "mt-8"]}>Beautiful Hair.<br />Brighter You.</p>
     </div>
-
-    <p class="font-display text-2xl italic leading-snug text-gold-400 md:col-span-2 lg:col-span-1">Beautiful Hair.<br />Brighter You.</p>
   </div>
 
   <div class="border-t border-cream/10">

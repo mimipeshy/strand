@@ -16,8 +16,8 @@
 
     --font-display: "Playfair Display Variable", Georgia, serif;
     --font-sans: "Inter Variable", system-ui, sans-serif;
-  
 }
+
 html{
     scroll-behavior: smooth;
 }
