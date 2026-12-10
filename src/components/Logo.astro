@@ -1,9 +1,10 @@
 ---
+import { publicAsset } from '../lib/assets';
 interface Props {
   variant?: "dark" | "light";
 }
 const { variant = "dark" } = Astro.props;
-const logo = "/images/logo.png";
+const logo = publicAsset("/images/logo.png");
 const light = variant === "light";
 ---
 

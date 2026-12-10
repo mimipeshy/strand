@@ -1,5 +1,5 @@
 ---
-import { publicAssetPath } from "../lib/assets";
+import { publicAsset } from "../lib/assets";
 
 interface Props{
     title: string;
@@ -11,7 +11,7 @@ interface Props{
 }
 
 const {title, tagline, href, image, tone = "plum"} = Astro.props;
-const src = publicAssetPath(image);
+const src = publicAsset(image);
 const tones ={
     plum: "from-plum-700 to-plum-950",
     blush:"from-blush-300 to-plum-700",
