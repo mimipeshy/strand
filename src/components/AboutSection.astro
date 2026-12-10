@@ -1,0 +1,40 @@
+---
+import SectionHeading from "./SectionHeading.astro";
+import Button from "./Button.astro"
+
+const pillars = [
+  { title: "Inclusive by design", text: "Straight, wavy, curly and coily hair all get equal attention." },
+  { title: "Honest about products", text: "Clear affiliate disclosures and no invented reviews." },
+  { title: "Realistic expectations", text: "Healthy-hair habits, not guaranteed results." },
+];
+---
+<section class="bg-blush-100 py-20" aria-labelledby="about-title">
+  <div class="mx-auto grid max-w-7xl items-center gap-12 px-6 lg:grid-cols-2">
+    <div class="reveal">
+      <div id="about-title"><SectionHeading eyebrow="About Strands & Glow" title="Hair-care education that fits every texture." align="left" /></div>
+      <p class="mt-5 max-w-xl text-lg leading-relaxed text-plum-900/85">
+        Strands &amp; Glow is built around one idea: there is no single routine that works for everyone. We share practical guidance and thoughtful product discovery to help you care for your own hair with confidence.
+      </p>
+      <ul class="mt-8 space-y-5">
+        {
+          pillars.map((p) => (
+            <li class="flex gap-4">
+              <span aria-hidden="true" class="mt-2 h-2 w-2 shrink-0 rounded-full bg-gold-500"></span>
+              <p class="text-plum-900/85"><strong class="font-display text-lg font-semibold text-plum-900">{p.title}.</strong> {p.text}</p>
+            </li>
+          ))
+        }
+      </ul>
+      <div class="mt-9"><Button href="/about" variant="plum">Our story</Button></div>
+    </div>
+
+    <figure class="reveal relative overflow-hidden rounded-3xl bg-gradient-to-br from-plum-800 to-plum-950 p-10 text-cream md:p-14" style="transition-delay:120ms">
+      <div aria-hidden="true" class="absolute -right-16 -top-16 h-56 w-56 rounded-full border border-gold-500/40"></div>
+      <div aria-hidden="true" class="absolute -right-6 -top-6 h-56 w-56 rounded-full border border-gold-500/20"></div>
+      <blockquote class="relative font-display text-3xl italic leading-snug text-cream md:text-4xl">
+        Your hair. <span class="text-gold-400">Your glow.</span> Your confidence.
+      </blockquote>
+      <figcaption class="relative mt-6 text-xs uppercase tracking-[0.25em] text-cream/70">The Strands &amp; Glow promise</figcaption>
+    </figure>
+  </div>
+</section>

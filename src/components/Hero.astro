@@ -2,23 +2,23 @@
 import Button from "./Button.astro";
 import {publicAsset} from "../lib/assets";
 
-const image = publicAsset("/images/hero-three-women.webp");
+const image = publicAsset("/images/img.png");
 ---
 
 <section class="relative isolate overflow-hidden bg-plum-900 text-cream">
   <div aria-hidden="true" class="absolute inset-0 -z-10 bg-gradient-to-r from-plum-950 via-plum-900 to-plum-800"></div>
 
-  <div class="mx-auto max-w-7xl lg:min-h-[36rem]">
-    <div class="relative z-10 px-6 pb-12 pt-16 lg:w-[48%] lg:py-24">
+  <div class="mx-auto max-w-7xl lg:min-h-[34rem]">
+    <div class="relative z-10 px-6 pb-12 pt-16 lg:w-[46%] lg:py-20">
       <p class="fade-up flex items-center gap-4 text-[0.7rem] font-medium uppercase tracking-[0.28em] text-cream/80">
         Hair care <span aria-hidden="true" class="text-gold-400">•</span> Beauty <span aria-hidden="true" class="text-gold-400">•</span> Lifestyle
         <span aria-hidden="true" class="hidden h-px w-16 bg-gold-400/70 sm:block"></span>
       </p>
 
-      <h1 class="fade-up mt-6 font-display text-5xl text-cream sm:text-6xl lg:text-7xl" style="--d:0.1s">
-        <span class="block">Your Hair.</span>
-        <span class="block italic text-gold-400">Your Glow.</span>
-        <span class="block">Your Confidence.</span>
+      <h1 class="fade-up mt-6 font-display text-5xl text-cream sm:text-6xl lg:text-5xl xl:text-6xl" style="--d:0.1s">
+        <span class="block text-cream lg:whitespace-nowrap">Your Hair.</span>
+        <span class="block italic text-gold-400 lg:whitespace-nowrap">Your Glow.</span>
+        <span class="block text-cream lg:whitespace-nowrap">Your Confidence.</span>
       </h1>
 
       <p class="fade-up mt-7 max-w-md text-lg leading-relaxed text-cream/85" style="--d:0.25s">
@@ -32,19 +32,21 @@ const image = publicAsset("/images/hero-three-women.webp");
     </div>
   </div>
 
-  <div class="hero-img relative h-[26rem] lg:absolute lg:inset-y-0 lg:right-0 lg:h-auto lg:w-[60%]">
+  <div class="hero-img relative aspect-[16/10] lg:absolute lg:inset-y-0 lg:right-0 lg:h-auto lg:w-[60%]">
     {
       image ? (
         <img
           src={image}
           alt="Two models with different hair textures, one with natural curls and one with long, soft waves"
-          width="1600"
-          height="900"
+          width="1671"
+          height="941"
           fetchpriority="high"
-          class="h-full w-full object-cover object-[50%_20%]"
+          class="h-full w-full object-cover object-[95%_center]"
         />
       ) : (
-        <div aria-hidden="true" class="h-full w-full bg-gradient-to-br from-plum-700 via-plum-800 to-plum-950"></div>
+        <div aria-hidden="true" class="h-full w-full bg-gradient-to-br from-plum-700 via-plum-800 to-plum-950">
+
+        </div>
       )
     }
   </div>
@@ -54,13 +56,13 @@ const image = publicAsset("/images/hero-three-women.webp");
 
 <style>
   .hero-img {
-    -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 28%);
-    mask-image: linear-gradient(to bottom, transparent 0, #000 28%);
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 22%);
+    mask-image: linear-gradient(to bottom, transparent 0, #000 22%);
   }
   @media (min-width: 1024px) {
     .hero-img {
-      -webkit-mask-image: linear-gradient(to right, transparent 0, #000 38%);
-      mask-image: linear-gradient(to right, transparent 0, #000 38%);
+      -webkit-mask-image: linear-gradient(to right, transparent 0, #000 18%);
+      mask-image: linear-gradient(to right, transparent 0, #000 18%);
     }
   }
 </style>

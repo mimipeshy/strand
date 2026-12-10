@@ -5,16 +5,19 @@ import ValueStrip from "../components/ValueStrip.astro";
 import Discover from "../components/Discover.astro";
 import Partners from "../components/Partners.astro";
 import LatestArticles from "../components/LatestArticles.astro";
-import Button from "../components/Button.astro";
+import AboutSection from "../components/AboutSection.astro";
+import Newsletter from "../components/Newsletter.astro";
 import { getPosts } from "../lib/wordpress";
 
-const {articles} = await getPosts({perPage:3})
+const { articles } = await getPosts({ perPage: 3 });
 ---
 
 <BaseLayout>
-  <Hero/>
-  <ValueStrip/>
+  <Hero />
+  <ValueStrip />
   <Discover />
   <Partners />
-  <LatestArticles articles={articles}/>
+  <LatestArticles articles={articles} />
+  <AboutSection />
+  <Newsletter />
 </BaseLayout>
