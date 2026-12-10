@@ -1,0 +1,43 @@
+---
+import type { Article } from "../lib/wordpress";
+
+interface Props {
+    article: Article;
+}
+
+const {article} = Astro.props
+const date= new Date(article.date).toLocaleDateString("en-US",{
+    month: "short",
+    day: "numeric",
+    year:"numeric",
+    timeZone:"UTC",
+});
+---
+<article class="group flex h-full flex-col overflow-hidden rounded-2xl bg-white shadow-md shadow-plum-900/5 transition duration-500 hover:translate-y-1 hover:shadow-xl hover:shadow-plum-900/10">
+   <a href={`/blog/${article.slug}`} tabindex="-1" aria-hidden="true" class="relative block aspect-[16/10] overflow-hidden bg-gradient-to-br from-blush-200 to-blush-300">
+    {
+      article.image ? (
+        <img src={article.image.url} alt={article.image.alt} width={article.image.width ?? 800} height={article.image.height ?? 500} loading="lazy" decoding="async" class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
+      ) : (
+        <span class="grid h-full place-items-center font-display text-6xl text-plum-700/30">S</span>
+      )
+    }
+    {
+      article.category && (
+        <span class="absolute bottom-3 left-3 rounded-md bg-plum-800 px-2.5 py-1 text-[0.7rem] font-medium text-cream">{article.category.name}</span>
+      )
+    }
+  </a>
+  <div class="flex flex-1 flex-col p-5">
+    <h3 class="font-display text-ul leading-snug text-plum-900">
+        <a href={`/blog/${article.slug}`} class="hover:text-plum-700">{article.title}</a>
+    </h3>
+    <div class="mt-auto flex items-center justify-between pt-5 text-xs text-plum-800/80">
+    <p class="flex-gap-4">
+        <time datetime={article.date}>{date}</time>
+        <span>{article.readingMinutes} min read </span>
+    </p>
+    <span aria-hidden="true" class="grid h-9 w-9 place-items-center rounded-full border border-plum-800/30 text-plum-800 transition duration-300 group-hover:border-gold-500 group-hover:bg-gold-500">→</span>
+  </div>
+  </div>
+</article>

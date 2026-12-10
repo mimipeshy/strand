@@ -1,0 +1,35 @@
+---
+import  SectionHeading  from "./SectionHeading.astro";
+import  ArticleCard from "./ArticleCard.astro";
+import type { Article } from "../lib/wordpress";
+
+interface Props {
+    articles: Article[];
+}
+const {articles} = Astro.props;
+---
+
+<section class="bg-cream py-20" aria-labelledby="latest-title">
+    <div class="mx-auto max-w-7xl px-6">
+        <div class="flex flex-wrap items-end justify-between gap-4">
+            <div class="latest-title"><SectionHeading eyebrow="Latest from the blog" title="Hair Care Tips & Inspiration" align="left"/></div>
+            <a href="/blog" class="rounded-full border border-plum-900/40 px-5 py-2 text-sm text-plum-900 transition duration-300 hover:border-plum-900 hover:bg-plum-900 hover:text-cream">View all articles →</a>
+        </div>
+        {
+            articles.length>0 ? (
+                <div class="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+                    {articles.map((a,i)=>(
+                        <div class="reveal" style={`transition-delay:${1*90}ms`}>
+                            <ArticleCard article={a}/>
+                        </div>
+                    ))}
+                </div>
+            ) : (
+                <div class="mt-10 runded-2xl border border-dashed border-plum-800/30 bg-blush-100 px-6 py-14 text-center">
+                    <p class="font-display text-2xl text-plum-900">New articles are on their way</p>
+                    <p class="mt-2 text-sm text-plum-800/80">Check back soon for hair-care guides, routines and inspiration.</p>
+                </div>
+            )
+        }
+    </div>
+</section>
