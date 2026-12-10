@@ -1,0 +1,68 @@
+---
+import Logo from "./Logo.astro";
+import { nav, site } from "../config";
+
+const current = Astro.url.pathname;
+const isActive = (href: string) => (href === "/" ? current === "/" : current.startsWith(href));
+---
+
+<div class="bg-plum-950 text-cream/90">
+  <p class="mx-auto max-w-7xl px-6 py-2 text-center text-xs tracking-wide">{site.announcement}</p>
+</div>
+
+<header class="sticky top-0 z-50 border-b border-plum-900/10 bg-cream/90 backdrop-blur">
+  <div class="mx-auto flex max-w-7xl items-center justify-between gap-6 px-6 py-3">
+    <a href="/" aria-label="Strands & Glow home"><Logo /></a>
+
+    <nav class="hidden items-center gap-7 lg:flex" aria-label="Main">
+      {
+        nav.map((l) => (
+          <a
+            href={l.href}
+            aria-current={isActive(l.href) ? "page" : undefined}
+            class="relative py-1 text-sm text-plum-900 after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-0 after:bg-gold-500 after:transition-all after:duration-300 hover:after:w-full aria-[current=page]:after:w-full"
+          >
+            {l.label}
+          </a>
+        ))
+      }
+    </nav>
+
+    <div class="flex items-center gap-3">
+      <a href="/contact" class="hidden rounded-full bg-gold-400 px-5 py-2 text-sm font-medium text-plum-950 transition duration-300 hover:-translate-y-0.5 hover:bg-gold-500 hover:shadow-md sm:inline-block">Contact</a>
+      <button
+        id="menu-toggle"
+        class="grid h-11 w-11 place-items-center rounded-full border border-plum-900/20 text-plum-900 lg:hidden"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+        aria-label="Open menu"
+      >
+        <span aria-hidden="true" class="text-xl leading-none">☰</span>
+      </button>
+    </div>
+  </div>
+
+  <nav id="mobile-menu" class="hidden border-t border-plum-900/10 bg-cream px-6 py-4 lg:hidden" aria-label="Mobile">
+    <ul class="flex flex-col gap-1">
+      {
+        [...nav, { href: "/contact", label: "Contact" }].map((l) => (
+          <li>
+            <a href={l.href} class="block rounded-lg px-3 py-3 text-plum-900 hover:bg-blush-100">{l.label}</a>
+          </li>
+        ))
+      }
+    </ul>
+  </nav>
+</header>
+
+<script>
+  const btn = document.getElementById("menu-toggle");
+  const menu = document.getElementById("mobile-menu");
+  const setOpen = (open: boolean) => {
+    btn?.setAttribute("aria-expanded", String(open));
+    btn?.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+    menu?.classList.toggle("hidden", !open);
+  };
+  btn?.addEventListener("click", () => setOpen(btn.getAttribute("aria-expanded") !== "true"));
+  document.addEventListener("keydown", (e) => e.key === "Escape" && setOpen(false));
+</script>

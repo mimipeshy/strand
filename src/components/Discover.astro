@@ -1,0 +1,26 @@
+---
+import { SectionHeading } from "./SectionHeading.astro";
+import { CategoryCard } from "./CategoryCard.astro";
+
+const cards=[
+    {title:"Hair Care", tagline: "Nourish. Protect. Thrive",href:"/hair-care",image:"/images/hair-care-editorial.webp", tone:"plum"},
+    {title: "Hair Types", tagline:"Fins what works for you.", href:"/hair-types",image:"/images/hair-texttures-and-styles.webp", tone:"rose"},
+    {title: "Hair Growth", tagline:"Healthy habits for length retention.", href:"/hair-growth",image:"/images/hair-length-meaurement.webp", tone:"blush"},
+    {title:"Product Guides", tagline:"Smart choices. Real Results.", href: "/product-guides",image:"/images/categories/product-guide-lineup.webp", tone:"gold"}
+] as const
+
+---
+<section class="bg-cream py-20" aria-labelledby="discover-title">
+  <div class="mx-auto max-w-7xl px-6">
+    <div id="discover-title"><SectionHeading eyebrow="Explore our guides" title="Discover Your Hair Care Journey" /></div>
+    <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      {
+        cards.map((c, i) => (
+          <div class="reveal" style={`transition-delay:${i * 90}ms`}>
+            <CategoryCard {...c} />
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>

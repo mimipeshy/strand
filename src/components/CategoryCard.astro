@@ -1,0 +1,40 @@
+---
+import { publicAssetPath } from "../lib/assets";
+
+interface Props{
+    title: string;
+    tagline:string;
+    href: string;
+    image?: string;
+    tone?:"plum" | "blush" | "gold" | "rose";
+    
+}
+
+const {title, tagline, href, image, tone = "plum"} = Astro.props;
+const src = publicAssetPath(image);
+const tones ={
+    plum: "from-plum-700 to-plum-950",
+    blush:"from-blush-300 to-plum-700",
+    gold: "from gold-500 to-plum-800",
+    rose: "from-plum-800 to-blush-300",
+};
+---
+
+<a 
+    href={href} 
+    class:list={["group relative block aspect-[4/5] overflow-hidden rounded-2xl bg-gradient-to-br shadow-lg shadow-plum-900/10 trnasition duration-500 hover:-transalte-y-1 hover:shadow-xl",tones[tone]]}
+   >
+   {
+    src && (
+      <img src={src} alt="" width="600" height="750" loading="lazy" decoding="async" class="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
+    )
+  }
+<div aria-hidden="true" class="absolute inset-0 bg-grafeint-to-t  from-plum-950/85 via-plum-950/20 to-transparent"></div>
+<div class="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-5">
+    <div>
+        <h3 class="font-display text-2xl text-cream">{title}</h3>
+        <p class="mt-1 text-sm text-cream/90">{tagline}</p>
+    </div>
+    <span aria-hidden="true" class="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-cream/60 text-cream transition duration-300 group-hover:border-gold-500 group-hover:bg-gold-500 group-hover:text-plim-950">→</span>
+</div>
+</a>

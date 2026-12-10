@@ -1,0 +1,26 @@
+---
+interface Props {
+  variant?: "dark" | "light";
+}
+const { variant = "dark" } = Astro.props;
+const logo = "/images/logo.png";
+const light = variant === "light";
+---
+
+<span class="flex items-center gap-3">
+  {
+    logo ? (
+      <img src={logo} alt="" width="54" height="54" class="h-22 w-22 rounded-full object-cover" />
+    ) : (
+      <span aria-hidden="true" class="grid h-11 w-11 place-items-center rounded-full bg-plum-900 font-display text-lg text-gold-400 ring-1 ring-gold-500/40">S</span>
+    )
+  }
+  <span class="leading-none">
+    <span class:list={["block font-display text-2xl", light ? "text-cream" : "text-plum-900"]}>
+      Strands <span class="text-gold-500">&amp;</span> Glow
+    </span>
+    <span class:list={["mt-1.5 hidden text-[0.6rem] uppercase tracking-[0.16em] sm:block", light ? "text-cream/70" : "text-plum-700"]}>
+      Your hair. Your glow. Your confidence.
+    </span>
+  </span>
+</span>

@@ -1,0 +1,19 @@
+---
+interface Props {
+  eyebrow: string;
+  title: string;
+  align?: "left" | "center";
+  light?: boolean;
+}
+const { eyebrow, title, align = "center", light = false } = Astro.props;
+const center = align === "center";
+---
+
+<div class:list={[center && "text-center"]}>
+  <p class:list={["flex items-center gap-4 text-[0.7rem] font-medium uppercase tracking-[0.3em]", center && "justify-center", light ? "text-gold-400" : "text-gold-600"]}>
+    {center && <span aria-hidden="true" class="h-px w-10 bg-current opacity-60" />}
+    {eyebrow}
+    {center && <span aria-hidden="true" class="h-px w-10 bg-current opacity-60" />}
+  </p>
+  <h2 class:list={["mt-3 font-display text-3xl italic md:text-4xl", light ? "text-cream" : "text-plum-900"]}>{title}</h2>
+</div>

@@ -1,0 +1,22 @@
+---
+interface Props {
+  href: string;
+  variant?: "gold" | "plum" | "outline";
+  class?: string;
+}
+const { href, variant = "gold", class: extra = "" } = Astro.props;
+
+const styles = {
+  gold: "bg-gold-500 text-plum-950 hover:bg-gold-400",
+  plum: "bg-plum-900 text-cream hover:bg-plum-700",
+  outline: "border border-current text-inherit hover:bg-white/10",
+};
+---
+
+<a
+  href={href}
+  class={`group inline-flex items-center gap-2 rounded-full px-7 py-3 text-sm font-medium tracking-wide transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg ${styles[variant]} ${extra}`}
+>
+  <slot />
+  <span aria-hidden="true" class="transition-transform duration-300 group-hover:translate-x-1">→</span>
+</a>

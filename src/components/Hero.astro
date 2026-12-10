@@ -1,0 +1,65 @@
+---
+import Button from "./Button.astro";
+
+const image = "/images/hero-three-women.webp";
+---
+
+<section class="relative isolate overflow-hidden bg-plum-900 text-cream">
+  <div aria-hidden="true" class="absolute inset-0 -z-10 bg-gradient-to-r from-plum-950 via-plum-900 to-plum-800"></div>
+
+  <div class="mx-auto max-w-7xl lg:min-h-[36rem]">
+    <div class="relative z-10 px-6 pb-12 pt-16 lg:w-[48%] lg:py-24">
+      <p class="fade-up flex items-center gap-4 text-[0.7rem] font-medium uppercase tracking-[0.28em] text-cream/80">
+        Hair care <span aria-hidden="true" class="text-gold-400">•</span> Beauty <span aria-hidden="true" class="text-gold-400">•</span> Lifestyle
+        <span aria-hidden="true" class="hidden h-px w-16 bg-gold-400/70 sm:block"></span>
+      </p>
+
+      <h1 class="fade-up mt-6 font-display text-5xl text-cream sm:text-6xl lg:text-7xl" style="--d:0.1s">
+        <span class="block">Your Hair.</span>
+        <span class="block italic text-gold-400">Your Glow.</span>
+        <span class="block">Your Confidence.</span>
+      </h1>
+
+      <p class="fade-up mt-7 max-w-md text-lg leading-relaxed text-cream/85" style="--d:0.25s">
+        Simple routines, honest product guides and practical advice to help you love your hair, whatever its texture, at every stage of your journey.
+      </p>
+
+      <div class="fade-up mt-9 flex flex-wrap gap-4 text-cream" style="--d:0.4s">
+        <Button href="/hair-care">Explore Hair Care</Button>
+        <Button href="/product-guides" variant="outline">Browse Guides</Button>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-img relative h-[26rem] lg:absolute lg:inset-y-0 lg:right-0 lg:h-auto lg:w-[60%]">
+    {
+      image ? (
+        <img
+          src={image}
+          alt="Two models with different hair textures, one with natural curls and one with long, soft waves"
+          width="1600"
+          height="900"
+          fetchpriority="high"
+          class="h-full w-full object-cover object-[50%_20%]"
+        />
+      ) : (
+        <div aria-hidden="true" class="h-full w-full bg-gradient-to-br from-plum-700 via-plum-800 to-plum-950"></div>
+      )
+    }
+  </div>
+
+  <div aria-hidden="true" class="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-gold-500 to-transparent"></div>
+</section>
+
+<style>
+  .hero-img {
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 28%);
+    mask-image: linear-gradient(to bottom, transparent 0, #000 28%);
+  }
+  @media (min-width: 1024px) {
+    .hero-img {
+      -webkit-mask-image: linear-gradient(to right, transparent 0, #000 38%);
+      mask-image: linear-gradient(to right, transparent 0, #000 38%);
+    }
+  }
+</style>
