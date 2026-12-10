@@ -49,6 +49,7 @@ interface WPPost {
   title: { rendered: string };
   excerpt: { rendered: string };
   content: { rendered: string };
+  jetpack_featured_media_url?: string;
   _embedded?: {
     author?: { name?: string }[];
     "wp:featuredmedia"?: WPMedia[];
@@ -97,7 +98,9 @@ function toArticle(post: WPPost): Article {
           width: large?.width ?? media.media_details?.width,
           height: large?.height ?? media.media_details?.height,
         }
-      : null,
+      : post.jetpack_featured_media_url
+        ? { url: post.jetpack_featured_media_url, alt: title }
+        : null,
     category: categories[0] ?? null,
     categories,
     tags,

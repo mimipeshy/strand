@@ -4,9 +4,10 @@ export const site={
     announcement: "Hair-care tips, product guides and routines for every hair type"
     
 }
-export const wpApi=(
-    import.meta.env.VITE_WP_API_URL || "https://strandsglow.com/wp-json/wp/v2"
-).replace(/\/$/, "");
+export const wpApi = (
+  import.meta.env.WP_API_URL ??
+  "https://public-api.wordpress.com/wp/v2/sites/strandsandglow.wordpress.com"
+).replace(/\/+$/, "");
 
 export const nav =[
     {href: "/", label: "Home"},
