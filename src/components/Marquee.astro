@@ -1,0 +1,23 @@
+---
+const words = ["Straight", "Wavy", "Curly", "Coily", "Locs", "Braids", "Twists", "Protective styles", "Length retention"];
+---
+
+<section class="border-y border-plum-900/10 bg-blush-200 py-6 text-plum-900" aria-label="Hair textures we cover">
+  <p class="sr-only">Guides for straight, wavy, curly, coily and locked hair, braids, twists, protective styles and length retention.</p>
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      {
+        [0, 1].map(() => (
+          <ul class="flex shrink-0 items-center">
+            {words.map((w, i) => (
+              <li class="flex items-center">
+                <span class:list={["px-8 text-[clamp(2.25rem,5vw,4.5rem)] leading-none tracking-tight", i % 2 === 0 ? "font-light" : "font-bold italic text-plum-700"]}>{w}</span>
+                <span class="h-2 w-2 rotate-45 bg-gold-500"></span>
+              </li>
+            ))}
+          </ul>
+        ))
+      }
+    </div>
+  </div>
+</section>

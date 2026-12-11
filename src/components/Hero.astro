@@ -1,57 +1,65 @@
 ---
 import Button from "./Button.astro";
-import {publicAsset} from "../lib/assets";
+import Strand from "./Strand.astro";
+import { publicAsset } from "../lib/assets";
 
-const image = publicAsset("/images/img.png");
+const image = publicAsset("/images/hero-three-women.webp");
 ---
 
-<section class="relative isolate overflow-hidden bg-plum-900 text-cream">
-  <div aria-hidden="true" class="absolute inset-0 -z-10 bg-gradient-to-r from-plum-950 via-plum-900 to-plum-800"></div>
+<section class="relative isolate overflow-hidden bg-plum-950 text-cream">
+  <div aria-hidden="true" class="absolute inset-0 -z-10 bg-gradient-to-br from-plum-950 via-plum-900 to-plum-800"></div>
 
-  <div class="mx-auto max-w-7xl lg:min-h-[34rem]">
-    <div class="relative z-10 px-6 pb-12 pt-16 lg:w-[46%] lg:py-20">
-      <p class="fade-up flex items-center gap-4 text-[0.7rem] font-medium uppercase tracking-[0.28em] text-cream/80">
-        Hair care <span aria-hidden="true" class="text-gold-400">•</span> Beauty <span aria-hidden="true" class="text-gold-400">•</span> Lifestyle
-        <span aria-hidden="true" class="hidden h-px w-16 bg-gold-400/70 sm:block"></span>
+  <svg aria-hidden="true" viewBox="0 0 600 600" fill="none" class="halo pointer-events-none absolute -left-40 top-8 -z-10 w-[36rem] text-gold-400 opacity-40">
+    <circle cx="300" cy="300" r="120" stroke="currentColor" />
+    <circle cx="300" cy="300" r="190" stroke="currentColor" stroke-dasharray="2 10" />
+    <circle cx="300" cy="300" r="260" stroke="currentColor" opacity="0.6" />
+    <circle cx="300" cy="40" r="5" fill="currentColor" />
+  </svg>
+
+  <div class="grid lg:grid-cols-[5fr_7fr]">
+    <div class="hero-copy relative z-20 flex flex-col justify-center px-6 py-16 lg:py-20">
+      <p class="fade-up eyebrow flex items-center gap-4 text-gold-400">
+        <span aria-hidden="true" class="h-px w-12 bg-gold-400"></span>Hair care · Beauty · Lifestyle
       </p>
 
-      <h1 class="fade-up mt-6 font-display text-5xl text-cream sm:text-6xl lg:text-5xl xl:text-6xl" style="--d:0.1s">
-        <span class="block text-cream lg:whitespace-nowrap">Your Hair.</span>
-        <span class="block italic text-gold-400 lg:whitespace-nowrap">Your Glow.</span>
-        <span class="block text-cream lg:whitespace-nowrap">Your Confidence.</span>
+      <h1 class="mt-8 text-[clamp(2.75rem,4.7vw,5.25rem)] leading-[0.95] tracking-[-0.04em] text-cream">
+        <span class="line"><span class="font-light" style="--d:0.1s">Your Hair.</span></span>
+        <span class="line"><span class="font-bold italic text-gold-400" style="--d:0.25s">Your Glow.</span></span>
+        <span class="line"><span class="font-light" style="--d:0.4s">Your Confidence.</span></span>
       </h1>
 
-      <p class="fade-up mt-7 max-w-md text-lg leading-relaxed text-cream/85" style="--d:0.25s">
-        Simple routines, honest product guides and practical advice to help you love your hair, whatever its texture, at every stage of your journey.
+      <p class="fade-up mt-8 max-w-sm text-[0.95rem] leading-relaxed text-cream/70" style="--d:0.7s">
+        Simple routines, honest product guides and practical advice for every texture, at every stage of your journey.
       </p>
 
-      <div class="fade-up mt-9 flex flex-wrap gap-4 text-cream" style="--d:0.4s">
+      <div class="fade-up mt-10 flex flex-wrap items-center gap-x-8 gap-y-5" style="--d:0.85s">
         <Button href="/hair-care">Explore Hair Care</Button>
-        <Button href="/product-guides" variant="outline">Browse Guides</Button>
+        <a href="/product-guides" class="group inline-flex items-center gap-2 border-b border-gold-400/60 pb-1 text-sm text-cream transition hover:border-gold-400 hover:text-gold-400">
+          Browse product guides <span aria-hidden="true" class="transition-transform duration-300 group-hover:translate-x-1">→</span>
+        </a>
       </div>
+    </div>
+
+    <div class="hero-img relative aspect-[16/10] overflow-hidden lg:aspect-auto">
+      {
+        image ? (
+          <img
+            src={image}
+            alt="Three smiling women together: one with long natural curls, one with shoulder-length microlocs and one with long wavy hair."
+            width="1671"
+            height="941"
+            fetchpriority="high"
+            class="parallax absolute inset-0 h-full w-full object-cover object-[30%_center]"
+          />
+        ) : (
+          <div aria-hidden="true" class="absolute inset-0 bg-gradient-to-br from-plum-700 via-plum-800 to-plum-950"></div>
+        )
+      }
+      <p class="eyebrow absolute bottom-6 right-6 z-20 hidden text-cream/90 sm:block [text-shadow:0_1px_8px_rgba(34,9,31,0.7)]">Every texture. Every journey.</p>
     </div>
   </div>
 
-  <div class="hero-img relative aspect-[16/10] lg:absolute lg:inset-y-0 lg:right-0 lg:h-auto lg:w-[60%]">
-    {
-      image ? (
-        <img
-          src={image}
-          alt="Two models with different hair textures, one with natural curls and one with long, soft waves"
-          width="1671"
-          height="941"
-          fetchpriority="high"
-          class="h-full w-full object-cover object-[95%_center]"
-        />
-      ) : (
-        <div aria-hidden="true" class="h-full w-full bg-gradient-to-br from-plum-700 via-plum-800 to-plum-950">
-
-        </div>
-      )
-    }
-  </div>
-
-  <div aria-hidden="true" class="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-gold-500 to-transparent"></div>
+  <Strand class="absolute inset-x-0 bottom-0 z-10 w-full" />
 </section>
 
 <style>
@@ -60,9 +68,13 @@ const image = publicAsset("/images/img.png");
     mask-image: linear-gradient(to bottom, transparent 0, #000 22%);
   }
   @media (min-width: 1024px) {
+    .hero-copy {
+      padding-left: max(3rem, calc((100vw - 90rem) / 2 + 3rem));
+      padding-right: 2rem;
+    }
     .hero-img {
-      -webkit-mask-image: linear-gradient(to right, transparent 0, #000 18%);
-      mask-image: linear-gradient(to right, transparent 0, #000 18%);
+      -webkit-mask-image: linear-gradient(to right, transparent 0, #000 9%);
+      mask-image: linear-gradient(to right, transparent 0, #000 9%);
     }
   }
 </style>

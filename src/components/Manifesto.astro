@@ -1,0 +1,42 @@
+---
+import { publicAsset } from "../lib/assets";
+
+const img = publicAsset("/images/microlocs-editorial-portrait.webp");
+const points = [
+  { n: "01", t: "Inclusive beauty", d: "Straight, wavy, curly and coily hair all get equal care." },
+  { n: "02", t: "Honest guidance", d: "Clear, balanced and upfront about affiliate links." },
+  { n: "03", t: "Practical tips", d: "Simple routines you can actually keep." },
+];
+---
+
+<section class="bg-cream py-28 lg:py-40" aria-labelledby="manifesto-title">
+  <div class="mx-auto grid max-w-[90rem] gap-16 px-6 lg:grid-cols-12 lg:gap-12 lg:px-12">
+    <div class="lg:col-span-8">
+      <p class="eyebrow flex items-center gap-4 text-gold-600"><span aria-hidden="true" class="h-px w-12 bg-current"></span>Our belief</p>
+      <h2 id="manifesto-title" class="reveal mt-8 text-[clamp(2.5rem,5.6vw,5.5rem)] leading-none tracking-[-0.035em] text-plum-900">
+        <span class="font-light">There is no single routine that works for</span>
+        <em class="font-bold italic text-gold-600">everyone.</em>
+        <span class="font-light">So we start with</span>
+        <em class="font-bold italic">your hair.</em>
+      </h2>
+
+      <ol class="mt-16 grid gap-8 sm:grid-cols-3 lg:mt-24">
+        {
+          points.map((p) => (
+            <li class="reveal border-t border-plum-900/20 pt-5">
+              <p class="eyebrow text-gold-600">{p.n}</p>
+              <p class="t-heading mt-3 font-semibold text-plum-900">{p.t}</p>
+              <p class="mt-2 text-sm leading-relaxed text-plum-900/70">{p.d}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+
+    <div class="lg:col-span-4 lg:pt-40">
+      <div class="curtain relative mx-auto aspect-[3/4] max-w-xs overflow-hidden rounded-t-full bg-gradient-to-br from-plum-700 to-plum-950 ring-1 ring-gold-500/60 ring-offset-8 ring-offset-cream">
+        {img && <img src={img} alt="Close-up portrait of a woman with shoulder-length microlocs." width="547" height="510" loading="lazy" class="parallax h-full w-full object-cover" />}
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,6 +1,10 @@
 ---
+import Button from "./Button.astro";
 import SectionHeading from "./SectionHeading.astro";
-import Button from "./Button.astro"
+import { publicAsset } from "../lib/assets";
+
+const tall = publicAsset("/images/model-white-wavy-hair.webp");
+const round = publicAsset("/images/hair-serum-routine.webp");
 
 const pillars = [
   { title: "Inclusive by design", text: "Straight, wavy, curly and coily hair all get equal attention." },
@@ -8,33 +12,40 @@ const pillars = [
   { title: "Realistic expectations", text: "Healthy-hair habits, not guaranteed results." },
 ];
 ---
-<section class="bg-blush-100 py-20" aria-labelledby="about-title">
-  <div class="mx-auto grid max-w-7xl items-center gap-12 px-6 lg:grid-cols-2">
-    <div class="reveal">
-      <div id="about-title"><SectionHeading eyebrow="About Strands & Glow" title="Hair-care education that fits every texture." align="left" /></div>
-      <p class="mt-5 max-w-xl text-lg leading-relaxed text-plum-900/85">
+
+<section class="relative overflow-hidden bg-blush-200 py-28 lg:py-44" aria-labelledby="about-title">
+  <p aria-hidden="true" class="outline-text pointer-events-none absolute -top-6 right-0 select-none text-[24vw] font-bold italic leading-none opacity-60">Glow</p>
+
+  <div class="relative mx-auto grid max-w-[90rem] items-center gap-24 px-6 lg:grid-cols-12 lg:gap-12 lg:px-12">
+    <div class="relative mx-auto w-full max-w-md lg:col-span-5 lg:mx-0">
+      <div class="curtain aspect-[3/4] overflow-hidden rounded-t-full bg-gradient-to-br from-plum-700 to-plum-950">
+        {tall && <img src={tall} alt="A woman with long, wavy brown hair smiling, wearing a cream knit top." width="552" height="941" loading="lazy" class="parallax h-full w-full object-cover" />}
+      </div>
+      <div class="absolute -bottom-10 -right-2 h-44 w-44 overflow-hidden rounded-full bg-plum-800 ring-8 ring-blush-200 lg:-right-16 lg:h-52 lg:w-52">
+        {round && <img src={round} alt="A woman with natural curls holding a small hair serum bottle." width="370" height="228" loading="lazy" class="h-full w-full object-cover" />}
+      </div>
+    </div>
+
+    <div class="lg:col-span-6 lg:col-start-7">
+      <div id="about-title">
+        <SectionHeading eyebrow="About Strands & Glow">
+          <span class="font-light">Hair-care education that fits</span> <em class="font-bold italic text-gold-600">every texture.</em>
+        </SectionHeading>
+      </div>
+      <p class="t-lede mt-8 max-w-lg text-plum-900/80">
         Strands &amp; Glow is built around one idea: there is no single routine that works for everyone. We share practical guidance and thoughtful product discovery to help you care for your own hair with confidence.
       </p>
-      <ul class="mt-8 space-y-5">
+      <ul class="mt-12 space-y-6">
         {
-          pillars.map((p) => (
-            <li class="flex gap-4">
-              <span aria-hidden="true" class="mt-2 h-2 w-2 shrink-0 rounded-full bg-gold-500"></span>
-              <p class="text-plum-900/85"><strong class="font-display text-lg font-semibold text-plum-900">{p.title}.</strong> {p.text}</p>
+          pillars.map((p, i) => (
+            <li class="reveal flex gap-5 border-t border-plum-900/20 pt-5" style={`transition-delay:${i * 90}ms`}>
+              <span class="eyebrow pt-1 text-gold-600">0{i + 1}</span>
+              <p class="text-plum-900/80"><strong class="block text-lg font-semibold text-plum-900">{p.title}</strong>{p.text}</p>
             </li>
           ))
         }
       </ul>
-      <div class="mt-9"><Button href="/about" variant="plum">Our story</Button></div>
+      <div class="mt-12"><Button href="/about" variant="plum">Our story</Button></div>
     </div>
-
-    <figure class="reveal relative overflow-hidden rounded-3xl bg-gradient-to-br from-plum-800 to-plum-950 p-10 text-cream md:p-14" style="transition-delay:120ms">
-      <div aria-hidden="true" class="absolute -right-16 -top-16 h-56 w-56 rounded-full border border-gold-500/40"></div>
-      <div aria-hidden="true" class="absolute -right-6 -top-6 h-56 w-56 rounded-full border border-gold-500/20"></div>
-      <blockquote class="relative font-display text-3xl italic leading-snug text-cream md:text-4xl">
-        Your hair. <span class="text-gold-400">Your glow.</span> Your confidence.
-      </blockquote>
-      <figcaption class="relative mt-6 text-xs uppercase tracking-[0.25em] text-cream/70">The Strands &amp; Glow promise</figcaption>
-    </figure>
   </div>
 </section>

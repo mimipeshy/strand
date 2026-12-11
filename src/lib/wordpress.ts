@@ -87,7 +87,7 @@ function toArticle(post: WPPost): Article {
     id: post.id,
     slug: post.slug,
     title,
-    excerpt: stripHtml(post.excerpt.rendered),
+    excerpt: stripHtml(post.excerpt.rendered).replace(/\s*\[(?:…|\.\.\.)\]\s*$/, "…"),
     contentHtml: post.content.rendered,
     date: post.date,
     readingMinutes: Math.max(1, Math.round(words / 220)),

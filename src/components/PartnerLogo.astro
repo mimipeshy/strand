@@ -7,21 +7,18 @@ const src = publicAsset(logo);
 const Tag = href ? "a" : "div";
 ---
 
-<Tag
-  href={href}
-  rel={href ? "sponsored noopener" : undefined}
-  class:list={[
-    "flex h-24 min-w-52 shrink-0 snap-start items-center justify-center rounded-xl bg-white px-8 transition duration-300",
-    placeholder ? "border border-dashed border-plum-800/30 text-plum-800/50" : "text-plum-900 hover:bg-white hover:shadow-md",
-    href && "hover:-translate-y-0.5",
-  ]}
-  title={placeholder ? "Placeholder: replace with a real partner logo" : undefined}
->
+<Tag href={href} rel={href ? "sponsored noopener" : undefined} class="group/logo flex h-20 shrink-0 items-center px-8 sm:px-12">
   {
     src ? (
-      <img src={src} alt={name} height="64" loading="lazy" class="h-16 w-auto max-w-[11rem] object-contain" />
+      <img
+        src={src}
+        alt={name}
+        height="56"
+        loading="lazy"
+        class="h-12 w-auto max-w-[10rem] object-contain mix-blend-multiply grayscale opacity-60 transition duration-500 group-hover/logo:scale-105 group-hover/logo:opacity-100 group-hover/logo:grayscale-0 sm:h-14"
+      />
     ) : (
-      <span class="font-display text-lg uppercase tracking-[0.18em]">{name}</span>
+      <span class:list={["text-xl uppercase tracking-[0.2em] transition-colors duration-300", placeholder ? "text-plum-800/40" : "text-plum-900/70 group-hover/logo:text-plum-900"]}>{name}</span>
     )
   }
 </Tag>

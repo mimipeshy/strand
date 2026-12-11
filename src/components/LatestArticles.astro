@@ -1,35 +1,54 @@
 ---
-import  SectionHeading  from "./SectionHeading.astro";
-import  ArticleCard from "./ArticleCard.astro";
+import SectionHeading from "./SectionHeading.astro";
+import ArticleCard from "./ArticleCard.astro";
+import Strand from "./Strand.astro";
 import type { Article } from "../lib/wordpress";
 
 interface Props {
-    articles: Article[];
+  articles: Article[];
 }
-const {articles} = Astro.props;
+const { articles } = Astro.props;
+const [first, ...rest] = articles;
+const side = rest.slice(0, 2);
 ---
 
-<section class="bg-cream py-20" aria-labelledby="latest-title">
-    <div class="mx-auto max-w-7xl px-6">
-        <div class="flex flex-wrap items-end justify-between gap-4">
-            <div class="latest-title"><SectionHeading eyebrow="Latest from the blog" title="Hair Care Tips & Inspiration" align="left"/></div>
-            <a href="/blog" class="rounded-full border border-plum-900/40 px-5 py-2 text-sm text-plum-900 transition duration-300 hover:border-plum-900 hover:bg-plum-900 hover:text-cream">View all articles →</a>
-        </div>
-        {
-            articles.length>0 ? (
-                <div class="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-                    {articles.map((a,i)=>(
-                        <div class="reveal" style={`transition-delay:${1*90}ms`}>
-                            <ArticleCard article={a}/>
-                        </div>
-                    ))}
-                </div>
-            ) : (
-                <div class="mt-10 runded-2xl border border-dashed border-plum-800/30 bg-blush-100 px-6 py-14 text-center">
-                    <p class="font-display text-2xl text-plum-900">New articles are on their way</p>
-                    <p class="mt-2 text-sm text-plum-800/80">Check back soon for hair-care guides, routines and inspiration.</p>
-                </div>
-            )
-        }
+<section class="relative overflow-hidden bg-plum-950 py-28 text-cream lg:py-40" aria-labelledby="latest-title">
+  <Strand lazy class="absolute inset-x-0 top-0 w-full opacity-60" />
+
+  <div class="relative mx-auto max-w-[90rem] px-6 lg:px-12">
+    <div class="flex flex-wrap items-end justify-between gap-6">
+      <div id="latest-title">
+        <SectionHeading eyebrow="Latest from the blog" light>
+          <span class="font-light">Hair care tips &amp;</span> <em class="font-bold italic text-gold-400">inspiration</em>
+        </SectionHeading>
+      </div>
+      <a href="/blog" class="group inline-flex items-center gap-2 border-b border-gold-400/60 pb-1 text-sm text-cream transition hover:border-gold-400 hover:text-gold-400">
+        View all articles <span aria-hidden="true" class="transition-transform duration-300 group-hover:translate-x-1">→</span>
+      </a>
     </div>
+
+    {
+      first ? (
+        <div class="mt-16 grid gap-14 lg:mt-24 lg:grid-cols-12">
+          <div class:list={["reveal", side.length > 0 ? "lg:col-span-7" : "lg:col-span-10 lg:col-start-2"]}>
+            <ArticleCard article={first} variant="feature" tone="dark" />
+          </div>
+          {side.length > 0 && (
+            <div class="flex flex-col gap-10 lg:col-span-5 lg:pt-20">
+              {side.map((a, i) => (
+                <div class="reveal" style={`transition-delay:${(i + 1) * 120}ms`}>
+                  <ArticleCard article={a} variant="compact" tone="dark" />
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+      ) : (
+        <div class="mt-16 rounded-3xl border border-dashed border-cream/25 px-6 py-20 text-center">
+          <p class="t-heading font-light text-cream">New articles are on their way.</p>
+          <p class="mt-2 text-sm text-cream/60">Check back soon for hair-care guides, routines and inspiration.</p>
+        </div>
+      )
+    }
+  </div>
 </section>

@@ -1,23 +1,33 @@
 ---
 import SectionHeading from "./SectionHeading.astro";
-import CategoryCard  from "./CategoryCard.astro";
+import CategoryCard from "./CategoryCard.astro";
 
-const cards=[
-    {title:"Hair Care", tagline: "Nourish. Protect. Thrive",href:"/hair-care",image:"/images/model-shoulder-length-microlocs.webp", tone:"plum"},
-    {title: "Hair Types", tagline:"Find what works for you.", href:"/hair-types",image:"/images/model-biracial-curly.webp", tone:"rose"},
-    {title: "Hair Growth", tagline:"Healthy habits for length retention.", href:"/hair-growth",image:"/images/hair-length-measurement.webp", tone:"blush"},
-    {title:"Product Guides", tagline:"Smart choices. Real Results.", href: "/product-guides",image:"/images/product-guide-lineup.webp", tone:"gold"}
-] as const
-
+const cards = [
+  { title: "Hair Care", tagline: "Nourish. Protect. Thrive.", href: "/hair-care", image: "/images/model-shoulder-length-microlocs.webp", tone: "plum" },
+  { title: "Hair Types", tagline: "Find what works for you.", href: "/hair-types", image: "/images/model-biracial-curly.webp", tone: "rose" },
+  { title: "Hair Growth", tagline: "Healthy habits for length retention.", href: "/hair-growth", image: "/images/hair-length-measurement.webp", tone: "blush" },
+  { title: "Product Guides", tagline: "Smart choices. Real results.", href: "/product-guides", image: "/images/product-guide-lineup.webp", tone: "gold" },
+] as const;
 ---
-<section class="bg-cream py-20" aria-labelledby="discover-title">
-  <div class="mx-auto max-w-7xl px-6">
-    <div id="discover-title"><SectionHeading eyebrow="Explore our guides" title="Discover Your Hair Care Journey" /></div>
-    <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+
+<section class="bg-blush-100 py-28 lg:py-40" aria-labelledby="discover-title">
+  <div class="mx-auto max-w-[90rem] px-6 lg:px-12">
+    <div class="grid items-end gap-8 lg:grid-cols-12">
+      <div id="discover-title" class="lg:col-span-7">
+        <SectionHeading eyebrow="Explore our guides">
+          <span class="font-light">Discover your hair care</span> <em class="font-bold italic text-gold-600">journey</em>
+        </SectionHeading>
+      </div>
+      <p class="t-lede text-plum-900/70 lg:col-span-4 lg:col-start-9">
+        Start with your texture, your goal or your routine. Every guide is written to be flexible, never one-size-fits-all.
+      </p>
+    </div>
+
+    <div class="mt-16 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:mt-24 lg:grid-cols-4 lg:pb-16">
       {
         cards.map((c, i) => (
-          <div class="reveal" style={`transition-delay:${i * 90}ms`}>
-            <CategoryCard {...c} />
+          <div class:list={["reveal", i % 2 === 1 && "lg:translate-y-16"]} style={`transition-delay:${i * 90}ms`}>
+            <CategoryCard {...c} number={`0${i + 1}`} arch={i % 2 === 0} />
           </div>
         ))
       }
