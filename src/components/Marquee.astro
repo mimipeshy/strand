@@ -11,7 +11,7 @@ const words = ["Straight", "Wavy", "Curly", "Coily", "Locs", "Braids", "Twists",
           <ul class="flex shrink-0 items-center">
             {words.map((w, i) => (
               <li class="flex items-center">
-                <span class:list={["px-8 text-[clamp(2.25rem,5vw,4.5rem)] leading-none tracking-tight", i % 2 === 0 ? "font-light" : "font-bold italic text-plum-700"]}>{w}</span>
+                <span class:list={["px-8 text-[clamp(1.25rem,5vw,0.4rem)] leading-none tracking-tight", i % 2 === 0 ? "font-light" : "font-bold italic text-plum-700"]}>{w}</span>
                 <span class="h-2 w-2 rotate-45 bg-gold-500"></span>
               </li>
             ))}

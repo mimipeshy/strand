@@ -29,7 +29,13 @@ const isActive = (href: string) => (href === "/" ? current === "/" : current.sta
     </nav>
 
     <div class="flex items-center gap-3">
-      <!-- <a href="/contact" class="hidden rounded-full bg-gold-400 px-5 py-2 text-sm font-medium text-plum-950 transition duration-300 hover:-translate-y-0.5 hover:bg-gold-500 hover:shadow-md sm:inline-block">Contact</a> -->
+      <a href="/hair-quiz" class="hidden items-center gap-2 whitespace-nowrap rounded-full bg-gold-400 px-5 py-2 text-sm font-medium text-plum-950 transition duration-300 hover:-translate-y-0.5 hover:bg-gold-500 hover:shadow-md sm:inline-flex">
+  <span class="relative flex h-2 w-2" aria-hidden="true">
+    <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-plum-900 opacity-40"></span>
+    <span class="relative inline-flex h-2 w-2 rounded-full bg-plum-900"></span>
+  </span>
+  Find your routine
+</a>
       <button
         id="menu-toggle"
         class="grid h-11 w-11 place-items-center rounded-full border border-plum-900/20 text-plum-900 lg:hidden"
@@ -48,6 +54,7 @@ const isActive = (href: string) => (href === "/" ? current === "/" : current.sta
         [...nav, { href: "/contact", label: "Contact" }].map((l) => (
           <li>
             <a href={l.href} class="block rounded-lg px-3 py-3 text-plum-900 hover:bg-blush-100">{l.label}</a>
+            <li><a href="/hair-quiz" class="mb-2 block rounded-full bg-gold-400 px-4 py-3 text-center font-medium text-plum-950">Find your routine →</a></li>
           </li>
         ))
       }

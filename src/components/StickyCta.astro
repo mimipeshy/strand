@@ -1,0 +1,49 @@
+---
+if(Astro.url.pathname.startsWith("/hair-quiz")) return;
+---
+<div is="sticky-cta" inert class="pointer-events-none fixed inset-x-0 bottom-4 z-40 flex translate-y-6 justify-center px-4 opactiy-0 transition duration-500">
+    <div class="pointer-events-auto flex items-center gap-3 rounded-full bg-plum-950 py-2 pl-5 pr-2 text-cream shadow-2xl ring-1 ring-gold-400/40">
+    <p class="hidden text-sm sm:block">Not sure what your hair needs?</p>
+    <a href="/hair-quiz" class="rounded-full bg-gold-400 px-5 py-2 text-sm font-medium text-plum-950 transition hover:bg-gold-500">Take the quiz → </a>
+    <button type="button" data-dismiss aria-label="Dismiss" class="grid h-9 w-9 place-items-center rounded-full text-cream/70 transition hover:bg-cream/10 hover:text-cream">X</button>
+</div>
+</div>
+<script>
+    const bar= document.getElementById("sticky-cta");
+    if(bar){
+        let dismissed = false;
+        try{
+            dismissed= sessionStorage.getItem("sg-cta-dismissed") ==="1";
+        } catch{}
+
+        let pastHero= false;
+        let quizVisible= false;
+
+        const update =()=>{
+            const show= pastHero && !quizVisible && !dismissed;
+            bar.inert = !show;
+            bar.classList.toggle("opacity-0", !show);
+            bar.classList.toggle("translate-y-6",!show);
+        };
+
+        window.addEventListener("scroll",() =>{
+            pastHero = window.scrollY >700;
+            update();
+        }, {passive:true});
+
+        const quiz= document.getElementById("quiz");
+        if(quiz){
+            new IntersectionObserver ((entries)=>{
+                quizVisible = entries[0].isIntersecting;
+                update();
+            }).observe(quiz);
+        }
+        bar.querySelector("[data-dismiss]")?.addEventListener("click",() =>{
+            dismissed = true;
+            try{
+                sessionStorage.setItem("sg-cta-dismised","1");
+            }catch{};
+            update();
+        });
+    }
+</script>

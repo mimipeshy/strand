@@ -3,10 +3,12 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import Hero from "../components/Hero.astro";
 import Marquee from "../components/Marquee.astro";
 import Manifesto from "../components/Manifesto.astro";
+import QuizSection from "../components/QuizSection.astro";
 import Discover from "../components/Discover.astro";
 import Partners from "../components/Partners.astro";
 import LatestArticles from "../components/LatestArticles.astro";
 import AboutSection from "../components/AboutSection.astro";
+import ClosingCta from "../components/ClosingCta.astro";
 import Newsletter from "../components/Newsletter.astro";
 import { getPosts } from "../lib/wordpress";
 
@@ -17,9 +19,11 @@ const { articles } = await getPosts({ perPage: 3 });
   <Hero />
   <Marquee />
   <Manifesto />
+  <QuizSection/>
   <Discover />
   <Partners />
   <LatestArticles articles={articles} />
   <AboutSection />
+  <ClosingCta/>
   <Newsletter />
 </BaseLayout>
