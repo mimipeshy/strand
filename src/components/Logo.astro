@@ -11,7 +11,7 @@ const light = variant === "light";
 <span class="flex items-center gap-3">
   {
     logo ? (
-      <img src={logo} alt="" width="48" height="48" class="h-22 w-22 rounded-full object-cover" />
+      <img src={logo} alt="" width="48" height="48" class="h-22 w-22 rounded-full object-cover lazy-loading" />
     ) : (
       <span aria-hidden="true" class="grid h-11 w-11 place-items-center rounded-full bg-plum-900 font-display text-lg text-gold-400 ring-1 ring-gold-500/40">S</span>
     )

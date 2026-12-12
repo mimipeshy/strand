@@ -16,13 +16,13 @@ interface Props {
 
 const {
   title,
-  description = "Inclusive hair-care education and product guides for every texture. Your hair. Your glow. Your confidence.",
+  description = "Inclusive beauty, skincare and hair education and product guides for every skin tone and texture.",
   image,
   type = "website",
 } = Astro.props;
 
 const siteName = "Strands & Glow";
-const fullTitle = title ? `${title} | ${siteName}` : `${siteName} | Hair Care, Hair Types & Product Guides`;
+const fullTitle = title ? `${title} | ${siteName}` : `${siteName} | Beauty, Skincare & Hair Guides`;
 const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url).href;
 ---
 

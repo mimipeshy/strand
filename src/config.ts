@@ -1,8 +1,7 @@
 export const site={
     name: "Strands Glow",
     tagline: "Your hair. Your glow. Your confidence.",
-    announcement: "Hair-care tips, product guides and routines for every hair type"
-    
+    announcement: "Beauty, skincare and hair guidance for every skin tone and every texture",
 }
 export const wpApi = (
   import.meta.env.WP_API_URL ??
@@ -11,23 +10,24 @@ export const wpApi = (
 
 export const nav =[
     {href: "/", label: "Home"},
-    {href:"/hair-care", label: "Hair Care"},
-    {href:"/hair-types", label: "Hair Types"},
-    {href: "/hair-growth", label: "Hair Growth"},
-    {href:"/product-guides", label: "Product Guides"},
-    {href: "/about", label: "About"},
-    {href: "/blog", label: "Blog"},
+    { href: "/beauty", label: "Beauty" },
+  { href: "/skincare", label: "Skincare" },
+  { href: "/hair-care", label: "Hair", match: "/hair" },
+  { href: "/product-guides", label: "Product Guides" },
+  { href: "/blog", label: "Blog" },
+  { href: "/about", label: "About" },
 
 ]
 
 export const quickLinks=[
-    {href: "/", label: "Home"},
-    {href:"/hair-care", label: "Hair Care"},
-    {href:"/hair-types", label: "Hair Types"},
-    {href: "/hair-growth", label: "Hair Growth"},
-    {href:"/product-guides", label: "Product Guides"},
-    {href: "/about", label: "About"},
-    {href: "/blog", label: "Blog"}
+    { href: "/", label: "Home" },
+  { href: "/beauty", label: "Beauty" },
+  { href: "/skincare", label: "Skincare" },
+  { href: "/hair-care", label: "Hair Care" },
+  { href: "/hair-types", label: "Hair Types" },
+  { href: "/hair-growth", label: "Hair Growth" },
+  { href: "/product-guides", label: "Product Guides" },
+  { href: "/blog", label: "Blog" },
 ]
 export const aboutLinks=[
     {href: "/about", label: "About Us"},
